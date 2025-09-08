@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Academy - Premier Education Institution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom animations and styles */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .teacher-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .calendar-day:hover {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        /* Mobile navigation */
+        .nav-open {
+            transform: translateX(0);
+        }
+        
+        .nav-closed {
+            transform: translateX(-100%);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header with Navigation -->
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">
+                        EA
+                    </div>
+                    <h1 class="text-2xl font-bold text-blue-800">Excel Academy</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-blue-800 hover:text-blue-600 font-medium">Home</a>
+                    <a href="#about" class="text-blue-800 hover:text-blue-600 font-medium">About</a>
+                    <a href="#programs" class="text-blue-800 hover:text-blue-600 font-medium">Programs</a>
+                    <a href="#facilities" class="text-blue-800 hover:text-blue-600 font-medium">Facilities</a>
+                    <a href="#events" class="text-blue-800 hover:text-blue-600 font-medium">Events</a>
+                    <a href="#teachers" class="text-blue-800 hover:text-blue-600 font-medium">Teachers</a>
+                    <a href="#contact" class="text-blue-800 hover:text-blue-600 font-medium">Contact</a>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden text-blue-800">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="nav-closed fixed top-16 left-0 w-full bg-white shadow-lg md:hidden transition-transform duration-300">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="#home" class="text-blue-800 hover:text-blue-600 font-medium py-2">Home</a>
+                <a href="#about" class="text-blue-800 hover:text-blue-600 font-medium py-2">About</a>
+                <a href="#programs" class="text-blue-800 hover:text-blue-600 font-medium py-2">Programs</a>
+                <a href="#facilities" class="text-blue-800 hover:text-blue-600 font-medium py-2">Facilities</a>
+                <a href="#events" class="text-blue-800 hover:text-blue-600 font-medium py-2">Events</a>
+                <a href="#teachers" class="text-blue-800 hover:text-blue-600 font-medium py-2">Teachers</a>
+                <a href="#contact" class="text-blue-800 hover:text-blue-600 font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white pt-24 pb-20">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-up">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Shaping Tomorrow's Leaders Through Excellence in Education</h2>
+                    <p class="text-xl mb-8 opacity-90">Where curiosity meets opportunity and every student discovers their unique potential in a nurturing academic environment.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-white text-blue-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Apply Now
+                        </button>
+                        <button class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-800 transition-colors">
+                            Virtual Tour
+                        </button>
+                    </div>
+                </div>
+                <div class="animate-fade-in-up">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0d7d8a33-c86c-45bd-9665-741516677234.png" alt="Modern school campus with students walking between buildings surrounded by green spaces and academic architecture" class="rounded-xl shadow-2xl" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">About Excel Academy</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Founded in 1995, we've been committed to providing exceptional education that prepares students for success in college and beyond.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Academic Excellence</h3>
+                    <p class="text-gray-600">Our curriculum is designed to challenge students while providing the support they need to excel.</p>
+                </div>
+                
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Inclusive Community</h3>
+                    <p class="text-gray-600">We celebrate diversity and foster an environment where every student feels valued and included.</p>
+                </div>
+                
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Innovative Learning</h3>
+                    <p class="text-gray-600">State-of-the-art facilities and teaching methods prepare students for the challenges of tomorrow.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7888db3a-a44e-4a8e-8853-d944535504f9.png" alt="Students collaborating in a modern classroom with interactive whiteboards and comfortable learning furniture" class="rounded-xl shadow-lg" />
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6">Our Mission & Vision</h3>
+                    <p class="text-gray-700 mb-4">Our mission is to empower students to achieve their highest potential through a rigorous academic program, character development, and opportunities for leadership.</p>
+                    <p class="text-gray-700 mb-6">We envision a community of lifelong learners who are prepared to make meaningful contributions to the world.</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div class="text-3xl font-bold text-blue-600">98%</div>
+                            <div class="text-gray-600">College Acceptance</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-blue-600">25:1</div>
+                            <div class="text-gray-600">Student-Teacher Ratio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Programs -->
+    <section id="programs" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">Academic Programs</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive educational pathways designed to meet the diverse needs and interests of our students.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="program-card bg-white rounded-xl p-6 shadow-md transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-book text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Elementary School</h3>
+                    <p class="text-gray-600 mb-4">Foundational learning with a focus on literacy, numeracy, and social development for grades K-5.</p>
+                    <ul class="text-blue-600 space-y-2">
+                        <li><i class="fas fa-check-circle mr-2"></i>Project-based learning</li>
+                        <li><i class="fas fa-check-circle mr-2"></i>Arts integration</li>
+                        <li><i class="fas fa-check-circle mr-2"></i>Technology foundation</li>
+                    </ul>
+                </div>
+                
+                <div class="program-card bg-white rounded-xl p-6 shadow-md transition-all duration-300">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-calculator text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Middle School</h3>
+                    <p class="text-gray-600 mb-4">Exploratory curriculum with emphasis on critical thinking and academic preparation for grades 6-8.</p>
+                    <ul class="text-green-600 space-y-2">
+                        <li><i class="fas fa-check-circle mr-2"></i>STEM focus</li>
+                        <li><i class="fas fa-check-circle mr-2"></i>Leadership development</li>
+                        <li><i class="fas fa-check-circle mr-2"></i>Elective exploration</li>
+                    </ul>
+                </div>
+                
+                <div class="program-card bg-white rounded-xl p-6 shadow-md transition-all duration-300">
+                    <div class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-flask text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">High School</h3>
+                    <p class="text-gray-600 mb-4">College preparatory program with Advanced Placement and specialized tracks for grades 9-12.</p>
+                    <ul class="text-purple-600 space-y-2">
+                        <li><i class="fas fa-check-circle mr-2"></i>AP Courses</li>
+                        <li><i class="fas fa-check-circle mr-2"></i>Career pathways</li>
+                        <li><i class="fas fa-check-circle mr-2"></i>College counseling</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    View All Programs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">Our Facilities</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">State-of-the-art learning environments designed to inspire creativity and academic excellence.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-xl overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/054d30e4-bc8b-42aa-9071-2472480fc70b.png" alt="Modern science laboratory with advanced equipment, chemical apparatus, and student workstations" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Science Laboratories</h3>
+                        <p class="text-gray-600">Fully equipped labs for biology, chemistry, and physics with modern equipment and safety features.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e374fadd-eae2-4c03-8429-1945f294ca71.png" alt="School library with tall bookshelves, reading nooks, computers, and collaborative study areas" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Library & Media Center</h3>
+                        <p class="text-gray-600">Extensive collection of resources, digital media access, and quiet study spaces for academic research.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/22d3f80c-c2b6-4242-888f-39829933ee9d.png" alt="Athletic field with track, soccer goals, and modern sports facilities under bright stadium lighting" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Athletic Complex</h3>
+                        <p class="text-gray-600">Olympic-sized track, soccer fields, basketball courts, and fitness center for physical education and sports.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b4f27a7-acb0-4ff9-bcc6-ef1a832c54fe.png" alt="Performing arts theater with stage, lighting equipment, orchestra pit, and red velvet seating" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Performing Arts Center</h3>
+                        <p class="text-gray-600">Professional-grade theater with lighting, sound systems, and rehearsal spaces for music and drama programs.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/be9ab230-2d01-4d51-8a81-47f3a6192bae.png" alt="Computer lab with rows of modern computers, large monitors, and collaborative workstations for technology education" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Technology Center</h3>
+                        <p class="text-gray-600">Computer labs with latest software, 3D printers, and robotics equipment for STEM education and innovation.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/be9eafd0-6343-4a4c-b7e8-1133ef45f99f.png" alt="Cafeteria with modern seating, food service stations, healthy meal options, and bright natural lighting" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Dining Facilities</h3>
+                        <p class="text-gray-600">Modern cafeteria serving nutritious meals, with options for various dietary needs and comfortable seating areas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Calendar -->
+    <section id="events" class="py-20 bg-blue-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">Upcoming Events</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Stay connected with our vibrant school community through various academic, cultural, and sporting events.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-2xl font-semibold">November 2023</h3>
+                    <div class="flex space-x-2">
+                        <button class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2 mb-4 text-center text-gray-500 font-semibold">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2">
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">29</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">30</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">31</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">1</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">2</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">3</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">4</div>
+                    
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">5</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">6</div>
+                    <div class="calendar-day bg-blue-100 text-blue-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Parent-Teacher Conference">
+                        7*
+                    </div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">8</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">9</div>
+                    <div class="calendar-day bg-green-100 text-green-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Science Fair">
+                        10*
+                    </div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">11</div>
+                    
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">12</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">13</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">14</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">15</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">16</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">17</div>
+                    <div class="calendar-day bg-yellow-100 text-yellow-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Sports Day">
+                        18*
+                    </div>
+                    
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">19</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">20</div>
+                    <div class="calendar-day bg-red-100 text-red-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Thanksgiving Break">
+                        21*
+                    </div>
+                    <div class="calendar-day bg-red-100 text-red-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Thanksgiving Break">
+                        22*
+                    </div>
+                    <div class="calendar-day bg-red-100 text-red-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Thanksgiving Break">
+                        23*
+                    </div>
+                    <div class="calendar-day bg-red-100 text-red-800 font-semibold p-3 text-center rounded-lg cursor-pointer" title="Thanksgiving Break">
+                        24*
+                    </div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">25</div>
+                    
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">26</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">27</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">28</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">29</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">30</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">1</div>
+                    <div class="calendar-day p-3 text-center rounded-lg cursor-pointer">2</div>
+                </div>
+            </div>
+            
+            <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-blue-600 text-sm font-semibold mb-2">NOV 7, 2023 | 3:00 PM</div>
+                    <h4 class="text-xl font-semibold mb-2">Parent-Teacher Conference</h4>
+                    <p class="text-gray-600">Quarterly meeting between parents and teachers to discuss student progress and goals.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-green-600 text-sm font-semibold mb-2">NOV 10, 2023 | 9:00 AM</div>
+                    <h4 class="text-xl font-semibold mb-2">Annual Science Fair</h4>
+                    <p class="text-gray-600">Students showcase their scientific research projects and experiments to the community.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="text-yellow-600 text-sm font-semibold mb-2">NOV 18, 2023 | 10:00 AM</div>
+                    <h4 class="text-xl font-semibold mb-2">Sports Day Competition</h4>
+                    <p class="text-gray-600">Annual athletic competition between classes with various sports and team activities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">Meet Our Teachers</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Dedicated educators who are passionate about inspiring young minds and fostering academic growth.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="teacher-card bg-gray-50 rounded-lg overflow-hidden text-center">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0d7e7b64-c7e8-4a42-9f17-906ffbe03cb9.png" alt="Professional portrait of experienced mathematics teacher with glasses and warm smile in academic setting" class="w-full h-full object-cover transition-transform duration-300" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Dr. Sarah Johnson</h3>
+                        <p class="text-blue-600 mb-2">Mathematics Department</p>
+                        <p class="text-gray-600 text-sm">Ph.D. in Mathematics Education, 15 years experience</p>
+                    </div>
+                </div>
+                
+                <div class="teacher-card bg-gray-50 rounded-lg overflow-hidden text-center">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a211b9d2-0301-4cd5-96f8-44eb8e7b167c.png" alt="Enthusiastic science teacher in lab coat demonstrating experiment with engaging expression" class="w-full h-full object-cover transition-transform duration-300" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Mr. David Chen</h3>
+                        <p class="text-green-600 mb-2">Science Department</p>
+                        <p class="text-gray-600 text-sm">M.S. in Chemistry, research background</p>
+                    </div>
+                </div>
+                
+                <div class="teacher-card bg-gray-50 rounded-lg overflow-hidden text-center">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/40ed96a9-7dc3-4ec1-8b33-c4bd199d023b.png" alt="Passionate literature teacher surrounded by books with thoughtful expression and academic demeanor" class="w-full h-full object-cover transition-transform duration-300" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Ms. Emily Rodriguez</h3>
+                        <p class="text-purple-600 mb-2">English Department</p>
+                        <p class="text-gray-600 text-sm">M.A. in English Literature, published author</p>
+                    </div>
+                </div>
+                
+                <div class="teacher-card bg-gray-50 rounded-lg overflow-hidden text-center">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e47bd84a-cb8b-4c41-b7f2-6680ebb31d23.png" alt="Dynamic history teacher with map background and expressive teaching gestures in classroom environment" class="w-full h-full object-cover transition-transform duration-300" />
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold">Mr. James Wilson</h3>
+                        <p class="text-orange-600 mb-2">Social Studies</p>
+                        <p class="text-gray-600 text-sm">M.Ed. in History, world traveler</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    View All Faculty
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-xl opacity-90 max-w-3xl mx-auto">We're here to answer your questions and help you learn more about Excel Academy.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Address</h4>
+                                <p class="opacity-90">123 Education Boulevard<br>Academic City, AC 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="opacity-90">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="opacity-90">info@excelacademy.edu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Office Hours</h4>
+                                <p class="opacity-90">Monday - Friday: 8:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center hover:bg-blue-600">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center hover:bg-blue-600">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center hover:bg-blue-600">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-700 rounded-lg flex items-center justify-center hover:bg-blue-600">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Send Us a Message</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block mb-2">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-blue-700 border border-blue-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-blue-700 border border-blue-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="your.email@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 bg-blue-700 border border-blue-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="What is this regarding?">
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 bg-blue-700 border border-blue-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-white text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg mr-3">
+                            EA
+                        </div>
+                        <h3 class="text-xl font-bold">Excel Academy</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Excellence in education since 1995. Preparing students for success in college and beyond.</p>
+                    <p class="text-gray-400">Accredited by the National Association of Independent Schools.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#programs" class="text-gray-400 hover:text-white">Academic Programs</a></li>
+                        <li><a href="#facilities" class="text-gray-400 hover:text-white">Facilities</a></li>
+                        <li><a href="#events" class="text-gray-400 hover:text-white">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Admissions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Student Portal</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Parent Resources</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Career Opportunities</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">School Calendar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates and announcements.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-400 w-full">
+                        <button type="submit" class="bg-blue-600 px-4 py-2 rounded-r-lg hover:bg-blue-700">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2023 Excel Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('nav-open');
+            mobileMenu.classList.toggle('nav-closed');
+            
+            // Change icon based on menu state
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('nav-open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('nav-open');
+                mobileMenu.classList.add('nav-closed');
+                mobileMenuButton.querySelector('i').classList.remove('fa-times');
+                mobileMenuButton.querySelector('i').classList.add('fa-bars');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Add scroll animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.program-card, .teacher-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize elements for animation
+        document.querySelectorAll('.program-card, .teacher-card').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>
+
